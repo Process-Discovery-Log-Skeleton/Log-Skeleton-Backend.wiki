@@ -82,14 +82,17 @@ relationship = Relationship(log)
 ```
 
 `noise_threshold`
+
 The noise_threshold provides a way of loosening the constraints of the relationships. It only accepts values between `0`and `1`.
 The way it works it that e.g. `noise_threshold=0.1` causes that the conditions of the relationships only have to be true in 90% of the traces.
 Meaning the higher the threshold the more activity pairs will be in the final result.
 
 `mode`
+
 The mode sets the type of relationship. There are the values `FORALL`and `EXITS`. They correspond to the mathematical quantifiers.
 
 `include_extenstions`
+
 The include_extenstions parameter sets whether the trace extension activities will be included in the final result.
 
 ##### Methods

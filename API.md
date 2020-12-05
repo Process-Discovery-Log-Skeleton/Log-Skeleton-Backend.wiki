@@ -58,7 +58,7 @@ The following example will return a _404_ error since there is no route called `
 
 ### How it works
 
-##### API Request flow
+##### API request flow
 
 The HTTP server listens for requests. As soon as a request comes in the server will import the event-log from the request using the 
 [XES_Importer](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/XES-Importer). Further the server will extract 

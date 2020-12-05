@@ -1,0 +1,146 @@
+<h1 align="center">Log-Skeleton algorithm</h1>
+
+In this page the implementation of the log-skeleton algorithm is documented.
+
+### General
+
+The implementation of the algorithm is based in the `src.components.logic` package. There are two modules `relationships`and `log_skeleton`.
+
+##### `src.components.logic.relationships`
+
+This module contains the implementation of the relationships for the Log-Skeleton algorithm. The module provides the following classes:
+
+- `Relationship`
+- `NonReflexiveRelationship`
+- `Next_One_Way`
+- `Next_Both_Ways`
+- `Never_Together`
+- `Equivalence`
+- `Always_Before`
+- `AlwaysAfter`
+- `Counter`
+
+##### `Relationship`
+
+The `Relationship` class provides an abstract superclass to implement the relationship algorithms. It provides a variety of methods that can be used to analyze the traces.
+
+##### General
+
+The class is designed in a way that the actual implementation of the relationship only provides the condition whether a pair _(a, a')_ is 
+related or not. The rest, in detail: generate the superset for the relationship, apply the condition for a pair of activities to the traces, etc. is all handled by the superclass. Most algorithm implementation only override the `activity_pair_matches(self, trace, activity1, activity2)` function.
+
+An example usage of the relationship class:
+```
+class Never_Together (Relationship):
+
+    def activity_pair_matches(self, trace, activity1, activity2):
+
+        projection1 = self.project_trace(trace, [activity1])
+        projection2 = self.project_trace(trace, [activity2])
+
+        return (self.is_empty(projection1) or self.is_empty(projection2))
+```
+
+##### Constructor
+```
+def __init__(self, log, all_activities=None, noise_threshold=0.0, mode=Mode.FORALL, include_extenstions=False)
+```
+
+###### Parameters
+`log`
+
+The `log` parameter is where the traces are passed into the relationship. The format of the traces should be a list containing
+lists of activities. The outer list is considered the _log_ and the inner lists the _traces_.
+
+`all_activities`
+
+In the `all_activities` parameter a list of all activities occuring in the log should be provided.
+
+**Hint:**
+The class can also handle a tuple containing the list of traces and the list of actitivies as the value for the `log` parameter.
+
+```
+# Example
+importer = XES_Importer()
+
+# Returns tuple containing imported traces and a list of all activities
+event_log, all_activities = importer.import_file('path/to/XES/file')
+
+relationship = Relationship(event_log, all_activities)
+
+# Returns tuple containing imported traces and a list of all activities
+log = importer.import_file('path/to/XES/file')
+
+# Create relationship by passing the tuple of event_log and activities.
+relationship = Relationship(log)
+
+```
+
+##### Methods
+
+###### `activity_concept_name(activity)`
+```
+def activity_concept_name(self, activity) -> str:
+```
+This method extracts the `concept:name` field from the activity.
+  
+###### `is_start(activity)`
+```
+def is_start(self, activity) -> bool:
+```
+This method determines whether a given activity name is the `TRACE_START` provided in the XES_Importer as the trace extension. 
+
+###### `is_end(activity)`
+```
+def is_end(self, activity) -> bool:
+```
+This method determines whether a given activity name is the `TRACE_END` provided in the XES_Importer as the trace extension. 
+
+###### `is_extension_activity(activity)`
+```
+def is_extension_activity(self, activity) -> bool:
+```
+This method determines whether a given activity name is either `TRACE_START`or `TRACE_END` provided in the XES_Importer as the trace extension. 
+
+###### `is_empty(trace)`
+```
+def is_empty(self, trace) -> bool:
+```
+This method determines whether a given trace is empty or not.
+
+###### `project_trace(trace, elements)`
+```
+def project_trace(self, trace, elements):
+```
+This method filters a given trace to a set of activities. For example project_trace(['a1', 'a1', 'a2', 'a3'], ['a1']) would result in ['a1', 'a1'].
+
+##### `first(trace)`
+```
+def first(self, trace):
+```
+Returns the first activity in the trace.
+
+##### `last(trace)`
+```
+def last(self, trace):
+```
+Returns the last activity in the trace.
+
+##### `count(trace)`
+```
+def count(self, trace):
+```
+Returns the amount of activities in the trace.
+
+##### ``
+```
+
+```
+
+##### ``
+```
+
+```
+Returns the amount of activities in the trace.
+def create_relation_superset(self):
+

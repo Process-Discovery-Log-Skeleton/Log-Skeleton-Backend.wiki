@@ -21,8 +21,8 @@ Click on the modules names to get to the documentation of the respective module.
     - [`server`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/API)
   - `components`
     - `logic`
-       - [`relationships`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Algorithms)
-       - [`log_skeleton`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton)
+       - [`relationships`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton#srccomponentslogicrelationships)
+       - [`log_skeleton`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton#srccomponentslogiclog_skeleton)
     - `util`
        - [`xes_importer`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/XES-Importer)
 

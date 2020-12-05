@@ -3,7 +3,8 @@
 In this page the implementation of the log-skeleton algorithm is documented.
 
 ##### Shortcuts
-- [](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton#)
+- [`src.components.logic.relationships`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton#srccomponentslogicrelationships)
+- [`src.components.logic.log_skeleton`](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton#srccomponentslogiclogskeleton)
 
 ### General
 

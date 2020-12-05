@@ -6,7 +6,7 @@ In this page the implementation of the log-skeleton algorithm is documented.
 
 The implementation of the algorithm is based in the `src.components.logic` package. There are two modules `relationships`and `log_skeleton`.
 
-##### `src.components.logic.relationships`
+### `src.components.logic.relationships`
 
 This module contains the implementation of the relationships for the Log-Skeleton algorithm. The module provides the following classes:
 
@@ -132,15 +132,47 @@ def count(self, trace):
 ```
 Returns the amount of activities in the trace.
 
-##### ``
+##### `create_relation_superset() `
 ```
-
-```
-
-##### ``
-```
-
-```
-Returns the amount of activities in the trace.
 def create_relation_superset(self):
+```
+Creates the cross product of the activity set. The subclass `NonReflexiveRelationship`overrides this method and filters out all
+pairs of the form (x, x).
+
+##### `apply()`
+```
+def apply(self):
+```
+The `apply` method is where the algorithm gets applied to the event log. It applies the condition of the realtionship to all 
+pairs of activities given by `create_relation_superset` to all traces by using the `apply_to_trace` to it.
+
+##### `apply_to_trace(trace, a1, a2)`
+```
+def apply_to_trace(self, trace, a1, a2) -> bool:
+```
+This method is used in the `apply` method to determine wheather the condition of the realtionship is true for a given trace and pair of activities.
+
+##### `activity_pair_matches(trace, activity1, activity2)`
+```
+def activity_pair_matches(self, trace, activity1, activity2) -> bool:
+```
+This method is not implemented in the Relationship class. It is required to be overridden by the subclass.
+It should determine if the condition for the relationship matches for a given a pair of activities and trace.
+
+
+```
+class Never_Together (Relationship):
+
+    def activity_pair_matches(self, trace, activity1, activity2):
+
+        projection1 = self.project_trace(trace, [activity1])
+        projection2 = self.project_trace(trace, [activity2])
+
+        return (self.is_empty(projection1) or self.is_empty(projection2))
+```
+
+In this example it returns the condition for the never-together relationship.
+
+
+### `src.components.logic.log_skeleton`
 

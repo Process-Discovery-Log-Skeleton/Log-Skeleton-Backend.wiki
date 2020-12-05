@@ -2,11 +2,14 @@
 
 In this page the implementation of the log-skeleton algorithm is documented.
 
+##### Shortcuts
+- [](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton#)
+
 ### General
 
 The implementation of the algorithm is based in the `src.components.logic` package. There are two modules `relationships`and `log_skeleton`.
 
-### `src.components.logic.relationships`
+#### `src.components.logic.relationships`
 
 This module contains the implementation of the relationships for the Log-Skeleton algorithm. The module provides the following classes:
 
@@ -114,45 +117,45 @@ def project_trace(self, trace, elements):
 ```
 This method filters a given trace to a set of activities. For example project_trace(['a1', 'a1', 'a2', 'a3'], ['a1']) would result in ['a1', 'a1'].
 
-##### `first(trace)`
+###### `first(trace)`
 ```
 def first(self, trace):
 ```
 Returns the first activity in the trace.
 
-##### `last(trace)`
+###### `last(trace)`
 ```
 def last(self, trace):
 ```
 Returns the last activity in the trace.
 
-##### `count(trace)`
+###### `count(trace)`
 ```
 def count(self, trace):
 ```
 Returns the amount of activities in the trace.
 
-##### `create_relation_superset() `
+###### `create_relation_superset() `
 ```
 def create_relation_superset(self):
 ```
 Creates the cross product of the activity set. The subclass `NonReflexiveRelationship`overrides this method and filters out all
 pairs of the form (x, x).
 
-##### `apply()`
+###### `apply()`
 ```
 def apply(self):
 ```
 The `apply` method is where the algorithm gets applied to the event log. It applies the condition of the realtionship to all 
 pairs of activities given by `create_relation_superset` to all traces by using the `apply_to_trace` to it.
 
-##### `apply_to_trace(trace, a1, a2)`
+###### `apply_to_trace(trace, a1, a2)`
 ```
 def apply_to_trace(self, trace, a1, a2) -> bool:
 ```
 This method is used in the `apply` method to determine wheather the condition of the realtionship is true for a given trace and pair of activities.
 
-##### `activity_pair_matches(trace, activity1, activity2)`
+###### `activity_pair_matches(trace, activity1, activity2)`
 ```
 def activity_pair_matches(self, trace, activity1, activity2) -> bool:
 ```
@@ -174,5 +177,38 @@ class Never_Together (Relationship):
 In this example it returns the condition for the never-together relationship.
 
 
-### `src.components.logic.log_skeleton`
+#### `src.components.logic.log_skeleton`
+
+The `src.components.logic.log_skeleton` only provides the `Log_Skeleton` class. This class combines all the relationship algorithm implementations into one class.
+
+###### Constructor
+
+```
+def __init__(self, log, all_activities, noise_threshold, include_trace_extensions=False):
+```
+
+The constructor usage of the class is similar to the one of the Relationship class. `log` is the event log containing the traces.
+`all_activities`contains a set of the activities occuring in the log. `noise_threshold` provides a way to loosen the constraints whether a 
+activity pair is included or not. `include_trace_extensions` decides whether the TRACE_START and TRACE_END provided by the XES_Importer
+will be included in the final result.
+
+###### `apply()`
+The apply method applies all the relationship algorithms to the event log. It returns a dictionary keyed by the names of the relationship.
+At each key a list of acitvity pairs will be provided indicating the relationship.
+
+
+```
+# Example
+importer = XES_Importer()
+
+# Returns tuple containing imported traces and a list of all activities
+event_log, all_activities = importer.import_file('path/to/XES/file')
+
+lsk_algorithm = Log_Skeleton(event_log, allactivites)
+
+# Apply the log-skeleton algorithm
+model = lsk_algorithm.apply()
+
+```
+
 

@@ -100,13 +100,13 @@ The include_extenstions parameter sets whether the trace extension activities wi
 ###### `activity_concept_name(activity)`
 ```python
 def activity_concept_name(self, activity) -> str:
-```python
+```
 This method extracts the `concept:name` field from the activity.
   
 ###### `is_start(activity)`
 ```python
 def is_start(self, activity) -> bool:
-```python
+```
 This method determines whether a given activity name is the `TRACE_START` provided in the XES_Importer as the trace extension. 
 
 ###### `is_end(activity)`

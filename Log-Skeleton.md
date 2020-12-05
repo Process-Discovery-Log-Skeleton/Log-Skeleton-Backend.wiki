@@ -35,7 +35,7 @@ The class is designed in a way that the actual implementation of the relationshi
 related or not. The rest, in detail: generate the superset for the relationship, apply the condition for a pair of activities to the traces, etc. is all handled by the superclass. Most algorithm implementation only override the `activity_pair_matches(self, trace, activity1, activity2)` function.
 
 An example usage of the relationship class:
-```
+```python
 class Never_Together (Relationship):
 
     def activity_pair_matches(self, trace, activity1, activity2):
@@ -47,7 +47,7 @@ class Never_Together (Relationship):
 ```
 
 ##### Constructor
-```
+```python
 def __init__(self, log, all_activities=None, noise_threshold=0.0, mode=Mode.FORALL, include_extenstions=False)
 ```
 
@@ -64,7 +64,7 @@ In the `all_activities` parameter a list of all activities occuring in the log s
 **Hint:**
 The class can also handle a tuple containing the list of traces and the list of actitivies as the value for the `log` parameter.
 
-```
+```python
 # Example
 importer = XES_Importer()
 
@@ -81,91 +81,102 @@ relationship = Relationship(log)
 
 ```
 
+`noise_threshold`
+The noise_threshold provides a way of loosening the constraints of the relationships. It only accepts values between `0`and `1`.
+The way it works it that e.g. `noise_threshold=0.1` causes that the conditions of the relationships only have to be true in 90% of the traces.
+Meaning the higher the threshold the more activity pairs will be in the final result.
+
+`mode`
+The mode sets the type of relationship. There are the values `FORALL`and `EXITS`. They correspond to the mathematical quantifiers.
+
+`include_extenstions`
+The include_extenstions parameter sets whether the trace extension activities will be included in the final result.
+
 ##### Methods
 
 ###### `activity_concept_name(activity)`
-```
+```python
 def activity_concept_name(self, activity) -> str:
-```
+```python
 This method extracts the `concept:name` field from the activity.
   
 ###### `is_start(activity)`
-```
+```python
 def is_start(self, activity) -> bool:
-```
+```python
 This method determines whether a given activity name is the `TRACE_START` provided in the XES_Importer as the trace extension. 
 
 ###### `is_end(activity)`
-```
+```python
 def is_end(self, activity) -> bool:
 ```
 This method determines whether a given activity name is the `TRACE_END` provided in the XES_Importer as the trace extension. 
 
 ###### `is_extension_activity(activity)`
-```
+```python
 def is_extension_activity(self, activity) -> bool:
 ```
 This method determines whether a given activity name is either `TRACE_START`or `TRACE_END` provided in the XES_Importer as the trace extension. 
 
 ###### `is_empty(trace)`
-```
+```python
 def is_empty(self, trace) -> bool:
 ```
 This method determines whether a given trace is empty or not.
 
 ###### `project_trace(trace, elements)`
-```
+```python
 def project_trace(self, trace, elements):
 ```
 This method filters a given trace to a set of activities. For example project_trace(['a1', 'a1', 'a2', 'a3'], ['a1']) would result in ['a1', 'a1'].
 
 ###### `first(trace)`
-```
+```python
 def first(self, trace):
 ```
 Returns the first activity in the trace.
 
 ###### `last(trace)`
-```
+```python
 def last(self, trace):
 ```
 Returns the last activity in the trace.
 
 ###### `count(trace)`
-```
+```python
 def count(self, trace):
 ```
 Returns the amount of activities in the trace.
 
 ###### `create_relation_superset() `
-```
+```python
 def create_relation_superset(self):
 ```
 Creates the cross product of the activity set. The subclass `NonReflexiveRelationship`overrides this method and filters out all
 pairs of the form (x, x).
 
 ###### `apply()`
-```
+```python
 def apply(self):
 ```
 The `apply` method is where the algorithm gets applied to the event log. It applies the condition of the realtionship to all 
 pairs of activities given by `create_relation_superset` to all traces by using the `apply_to_trace` to it.
 
 ###### `apply_to_trace(trace, a1, a2)`
-```
+```python
 def apply_to_trace(self, trace, a1, a2) -> bool:
 ```
 This method is used in the `apply` method to determine wheather the condition of the realtionship is true for a given trace and pair of activities.
 
 ###### `activity_pair_matches(trace, activity1, activity2)`
-```
+```python
 def activity_pair_matches(self, trace, activity1, activity2) -> bool:
 ```
 This method is not implemented in the Relationship class. It is required to be overridden by the subclass.
 It should determine if the condition for the relationship matches for a given a pair of activities and trace.
 
 
-```
+```python
 class Never_Together (Relationship):
 
     def activity_pair_matches(self, trace, activity1, activity2):
@@ -185,7 +196,7 @@ The `src.components.logic.log_skeleton` only provides the `Log_Skeleton` class. 
 
 ###### Constructor
 
-```
+```python
 def __init__(self, log, all_activities, noise_threshold, include_trace_extensions=False):
 ```
 
@@ -199,7 +210,7 @@ The apply method applies all the relationship algorithms to the event log. It re
 At each key a list of acitvity pairs will be provided indicating the relationship.
 
 
-```
+```python
 # Example
 importer = XES_Importer()
 

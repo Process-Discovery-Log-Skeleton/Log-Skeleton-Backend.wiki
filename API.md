@@ -53,12 +53,21 @@ In case of an error the API will respond with the appropriate HTTP error code. F
 
 #### Examples
 
+In this example the ID returned by the `/event-log` will be `XX123XX456`
+
 The following example will return a log skeleton model for the given log in the body with a noise threshold of _3%_.
-`https://<domain>/log-skeleton?noise-threshold=0.03`
+
+`https://<domain>/log-skeleton/XX123XX456?noise-threshold=0.03`
 
 The following example will return a log skeleton model for the given log in the body with a noise threshold of _10%_ and it will include the extended traces.
-`https://<domain>/log-skeleton?noise-threshold=0.1&extended-trace=true`
+
+`https://<domain>/log-skeleton/XX123XX456?noise-threshold=0.1&extended-trace=true`
 
 The following example will return a _404_ error since there is no route called `/log-skleeton`.
-`https://<domain>/log-skleeton?noise-threshold=0.1`
+
+`https://<domain>/log-skleeton/XX123XX456?noise-threshold=0.1`
+
+The following example will return the log skeleton model based with the forbidden activities `a1` and `a2`.
+
+`https://<domain>/log-skeleton/XX123XX456?forbidden?a1&forbidden=a2`
 

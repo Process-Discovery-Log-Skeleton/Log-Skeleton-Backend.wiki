@@ -211,7 +211,7 @@ will be included in the final result.
 ###### `apply()`
 The apply method applies all the relationship algorithms to the event log. It returns a dictionary keyed by the names of the relationship.
 At each key a list of acitvity pairs will be provided indicating the relationship.
-
+Further a list of all occurring activities will be returned.
 
 ```python
 # Example

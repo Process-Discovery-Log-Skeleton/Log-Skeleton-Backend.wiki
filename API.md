@@ -16,11 +16,15 @@ This command will start a HTTP server for the API.
 
 ###### Endpoints:
 
-```/log-skeleton```
+```/event-log```
+This HTTP endpoint will accept `POST` requests that contain an `XES` and `CSV` file attached to the request.
+The server will store the event log locally in order to reduce communication overhead. In return the server will return a JSON object containing an ID to access the registered event log. Further the endpoint will return the activities occurring in the event log.
 
-This HTTP endpoint will accept an XES event log as the input and return a log-skeleton model based on that model.
 
-Provide an XES event-log in the body of the request for the server.
+```/log-skeleton/<id>```
+
+This HTTP endpoint will return a log-skeleton model based on the event log that is attached in the `<id>`.
+Replace the `<id>` parameter with the ID returned from the `/event-log` endpoint.
 
 ###### Parameters
 

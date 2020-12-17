@@ -30,11 +30,14 @@ Replace the `<id>` parameter with the ID returned from the `/event-log` endpoint
 
 - `noise-threshold`: Number between 0 and 1 to specitfy a _noise_threshold_ for the algorithm.
 - `extended-trace`: Boolean value indicating whether the trace extension will be included or not.
+- `forbidden`: List of forbidden activities.
+- `required`: List of required activities.
 
 ###### The API-Response
 
-In case the API gets used as it is inteded to be, it will return a JSON object containing the following items:
+In case the API gets used as it is intended to be, it will return a JSON object containing the following items:
 
+- `activities`: List of activities occurring in the event log.
 - `always-after`: Contains a list of tuples representing the _always-after_ relationship.
 - `always-before`: Contains a list of tuples representing the _always-before_ relationship.
 - `equivalence`: Contains a list of tuples representing the _equivalence_ relationship.
@@ -59,12 +62,3 @@ The following example will return a log skeleton model for the given log in the 
 The following example will return a _404_ error since there is no route called `/log-skleeton`.
 `https://<domain>/log-skleeton?noise-threshold=0.1`
 
-
-### How it works
-
-##### API request flow
-
-The HTTP server listens for requests. As soon as a request comes in the server will import the event-log from the request using the 
-[XES_Importer](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/XES-Importer). Further the server will extract 
-[possible parameters](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/API#Parameters) from the request.
-In case of any bad input the server will send back an error (for more info click [here](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/API#error-codes)). Otherwise the server will apply the [Log-Skeleton algorithm](https://github.com/Process-Discovery-Log-Skeleton/Log-Skeleton-Backend/wiki/Log-Skeleton) to the event-log. After that the result of the algorithm is returned to the client.
